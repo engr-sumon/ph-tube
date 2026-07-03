@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH-TUBE</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Daisy UI -->
+     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+     <!-- Font -Inter -->
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: "Inter", sans-serif;
+    }
+</style>
+</head>
+<body>
+ <header>
+    <nav class="w-11/12 mx-auto flex justify-between items-center border-b border-gray-200 pt-10 pb-8">
+        <div><img class="w-[120px]" src="assets/Logo.png" alt=""></div>
+        <label class="input">
+  <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <g
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      stroke-width="2.5"
+      fill="none"
+      stroke="currentColor"
+    >
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </g>
+  </svg>
+  <input id="input_data" type="search" required placeholder="Search" />
+</label>
+        <div><button class="btn bg-red-600 text-white">Sort By View</button></div>
+    </nav>
+ </header>
+
+ <!-- Dinamic Navbar -->
+  <nav id="category" class="flex justify-center py-8 gap-10 ">
+    <div><button id="btn-all" onclick="loadVideos()" class="btn active">All</button></div>
+
+
+  </nav>
+
+
+<!-- loader section -->
+  <div id="loader" class="text-center py-10 hidden">
+    <span class="loading loading-dots loading-lg"></span>
+    <span class="loading loading-dots loading-xl"></span>
+</div>
+
+
+
+  <!-- Video Container Section -->
+
+  <section id="video-container" class=" w-11/12 mx-auto grid grid-cols-4 gap-x-4 gap-y-10">
+
+   
+
+    <div class="flex col-span-full flex-col justify-center items-center gap-4 my-12">
+        <img class="w-[140px]" src="assets/Icon.png" alt="">
+        <h1 class="font-bold text-3xl text-center">Oops!! Sorry, There is no <br>content here</h1>
+    </div>
+
+  </section>
+
+
+<!-- Open the modal using ID.showModal() method -->
+<!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
+<dialog id="my_modal" class="modal">
+  <div class="modal-box">
+
+
+<div id="video_details"></div>
+
+
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+    
+    <script src="index.js"></script>
+</body>
+</html>
